@@ -50,6 +50,21 @@
         "limit": 4
       }
     },
+    "product_grid_trK6RH": {
+      "type": "product-grid",
+      "custom_css": [
+        ".section-title__text,.section-title__text strong {font-family: Didot, \"Bodoni MT\", \"Times New Roman\", serif; font-weight: 400; font-size: clamp(26px, 3vw, 40px); line-height: 1.1; text-transform: uppercase; letter-spacing: -0.045em; color: #3f2418;}",
+        ".section-title__rule {background-color: #3f2418;}"
+      ],
+      "name": "t:sections.product_grid.name",
+      "settings": {
+        "title_first": "HEALTH",
+        "title_second": "PANTRY",
+        "description": "Freshly selected favorites with bold character, cozy notes, and the kind of quality that makes each bag worth opening.",
+        "collection": "",
+        "limit": 10
+      }
+    },
     "newsletter": {
       "type": "newsletter",
       "settings": {
@@ -75,6 +90,7 @@
     "hero_banner_BP3ehD",
     "latest",
     "best_sellers",
+    "product_grid_trK6RH",
     "newsletter",
     "17957289323fceafbd",
     "17957289931f2a6a14",
