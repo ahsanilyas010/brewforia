@@ -12,10 +12,10 @@
     "main": {
       "type": "main-collection",
       "blocks": {
-        "category_4UQhKy": {
+        "category_ifMbkp": {
           "type": "category",
           "settings": {
-            "label": "GLUTEN-FREE"
+            "label": "HEALTH & WELLNESS"
           }
         },
         "coffee": {
@@ -42,6 +42,12 @@
             "label": "MUNCHABLES"
           }
         },
+        "category_4UQhKy": {
+          "type": "category",
+          "settings": {
+            "label": "GLUTEN-FREE"
+          }
+        },
         "spreads": {
           "type": "category",
           "settings": {
@@ -50,11 +56,12 @@
         }
       },
       "block_order": [
-        "category_4UQhKy",
+        "category_ifMbkp",
         "coffee",
         "matcha",
         "chocolate",
         "munchables",
+        "category_4UQhKy",
         "spreads"
       ],
       "custom_css": [
