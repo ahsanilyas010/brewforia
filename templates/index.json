@@ -65,7 +65,7 @@
         "title_first": "HEALTH",
         "title_second": "PANTRY",
         "description": "Make mindful eating part of your everyday routine. Explore our Health & Wellness collection for simple additions to your breakfast bowls, snacks, and balanced lifestyle.",
-        "collection": "",
+        "collection": "health-pantry",
         "limit": 4
       }
     },
