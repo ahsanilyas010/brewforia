@@ -53,8 +53,12 @@
     "product_grid_trK6RH": {
       "type": "product-grid",
       "custom_css": [
-        ".section-title__text,.section-title__text strong {font-family: Didot, \"Bodoni MT\", \"Times New Roman\", serif; font-weight: 400; font-size: clamp(26px, 3vw, 40px); line-height: 1.1; text-transform: uppercase; letter-spacing: -0.045em; color: #3f2418;}",
-        ".section-title__rule {background-color: #3f2418;}"
+        ".product-grid__list{display:flex;flex-wrap:wrap;justify-content:center}",
+        ".product-grid__list>li{width:100%}",
+        "@media(min-width:640px){.product-grid__list>li{width:46%}}",
+        "@media(min-width:1024px){.product-grid__list>li{width:18%}}",
+        ".section-title__text,.section-title__text strong{font:400 clamp(26px,3vw,40px)/1.1 Didot,\"Bodoni MT\",serif;text-transform:uppercase;letter-spacing:-.045em;color:#3f2418}",
+        ".section-title__rule{background:#3f2418}"
       ],
       "name": "t:sections.product_grid.name",
       "settings": {
