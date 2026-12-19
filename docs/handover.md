@@ -9,6 +9,7 @@ Preview: `https://dprc58-up.myshopify.com/?preview_theme_id=189414670506` (store
 - Online Store 2.0 theme, vanilla JS only, no build step. Fonts, colours, spacing, radii, shadows and copy come from the Brewphoria source (`docs/design-tokens.md`).
 - Pages: home, collection (category filters, sort, name search), product (gallery, size picker, add to cart), cart (quantity, remove), About, Contact, search, 404, password, gift card.
 - Cart and variant actions use the Cart AJAX API in `assets/theme.js` (web components).
+- After Add to cart the shopper lands on the cart page, which has Checkout and Continue shopping buttons. Change it in the theme editor: Product section, After add to cart. Continue shopping link: Cart section.
 - Theme settings: brand colours, header gradient, logo, brand name (Brewphoria), Instagram URL.
 - Newsletter box posts to Shopify's customer form.
 

@@ -60,4 +60,4 @@ shopify theme push --unpublished --theme "Brewforia Custom v0.1" --store <store>
 cd scripts && npm install jsdom && node test-theme-js.mjs
 ```
 
-Runs the behaviour tests for `assets/theme.js` (cart, product form, filters, menu) with jsdom and a mocked `fetch`.
+Runs the behaviour tests for `assets/theme.js` (cart, product form incl. redirect to the cart, filters, menu) with jsdom and a mocked `fetch`.

@@ -6,12 +6,12 @@ Date: 2026-11-24. Theme: `Brewforia Custom v0.1` (store theme name `brewforia/cl
 
 | Check | Result |
 |---|---|
-| `shopify theme check` | **Pass.** 50 files, no offenses. Negative test confirmed the checker catches errors (a missing translation key fails). |
-| `scripts/test-theme-js.mjs` (jsdom, mocked `fetch`) | **Pass, 14 of 14.** It found one real bug (size hint showed `__size__`), fixed in `assets/theme.js`. |
+| `shopify theme check` | **Pass, 0 errors.** 50 files. The newer CLI also reports 6 `UnusedDocParam` warnings for optional snippet params that are documented but not passed anywhere (harmless). Negative test confirmed the checker catches errors. |
+| `scripts/test-theme-js.mjs` (jsdom, mocked `fetch`) | **Pass, 17 of 17.** It found one real bug (size hint showed `__size__`), fixed in `assets/theme.js`. |
 | Visual comparison | See `docs/visual-diff.md`. 1440px and 390px for most pages. |
 | Real products in the preview | **Pass.** Home, collection, product, search all render the 8 migrated products. Search for "coffee" returns 5. |
 
-JS tests cover: size selection, add to cart via `/cart/add.js` with badge update and reset, sold-out variant, API error message, cart quantity change via `/cart/change.js` with section re-render, empty or zero quantity ignored, remove, category filters (multi-select), sort low/high/relevant, name search with empty state, filter panel toggle, mobile menu open/close/Escape, search bar toggle, gallery thumbnails.
+JS tests cover: size selection, add to cart via `/cart/add.js` with badge update and reset, sold-out variant, API error message, cart quantity change via `/cart/change.js` with section re-render, empty or zero quantity ignored, remove, category filters (multi-select), sort low/high/relevant, name search with empty state, filter panel toggle, mobile menu open/close/Escape, redirect to the cart page after add, staying on the page when the setting is Stay, no redirect after a failed add, search bar toggle, gallery thumbnails.
 
 ## Not done, and why
 
@@ -48,3 +48,12 @@ These values come from the source design. They were not changed because the plan
 
 - Money format, font rendering and ordering differences are listed in `docs/visual-diff.md`.
 - Sync: Shopify's GitHub connection did not pull my pushes into the theme reliably. Theme edits were applied with the connector and Shopify wrote them back to the branch as `shopify[bot]` commits.
+
+## Add to cart flow (2026-12-19)
+
+Request: after Add to cart, shoppers see the cart first, with Checkout and Continue shopping buttons.
+
+- Product form: after a successful `/cart/add.js` it opens the cart page. Theme setting `Product, After add to cart` (Go to the cart page by default, or Stay on the product page).
+- Cart page: a Continue shopping button sits beside Checkout (link setting, defaults to all products). Stacked full width on mobile with Checkout on top.
+- Verified: 3 jsdom tests (redirect, stay, failed add never redirects) and a local render of the cart section's real markup and CSS at 1440 and 390px (buttons side by side on desktop, stacked on mobile).
+- Not verified: the real storefront click-through (add an item, land on the cart, press each button). Please do that once after it goes live.
