@@ -41,7 +41,7 @@ endif
       </div>
     </product-gallery>
 
-    <product-form class="product__info">
+    <product-form class="product__info" data-after-add="{{ section.settings.after_add }}" data-cart-url="{{ routes.cart_url }}">
       <h1 class="product__title">{{ product.title }}</h1>
       <p class="product__price" data-price data-from="{{ 'products.from_price' | t: price: from_price }}">
         {%- if only_default -%}
@@ -147,6 +147,17 @@ endif
 {
   "name": "t:sections.main_product.name",
   "settings": [
+    {
+      "type": "select",
+      "id": "after_add",
+      "label": "t:sections.main_product.settings.after_add.label",
+      "info": "t:sections.main_product.settings.after_add.info",
+      "options": [
+        { "value": "cart", "label": "t:sections.main_product.settings.after_add.options.cart" },
+        { "value": "stay", "label": "t:sections.main_product.settings.after_add.options.stay" }
+      ],
+      "default": "cart"
+    },
     {
       "type": "textarea",
       "id": "trust_items",

@@ -21,9 +21,9 @@ const boot = (html, fetchImpl) => {
 const json = (data, ok = true) => ({ ok, json: async () => data, text: async () => JSON.stringify(data) });
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
-const productHtml = (variants) => `
+const productHtml = (variants, attrs = '') => `
 <span data-cart-count>0</span>
-<product-form><form>
+<product-form ${attrs}><form>
   <input type="hidden" name="id" data-variant-id value="">
   <p data-price data-from="From Rs.1,250">From Rs.1,250</p>
   ${variants.map((v) => `<button type="button" class="option-button" aria-pressed="false" data-option data-variant-id="${v.id}" data-available="${v.ok}" data-title="${v.t}" data-option-price="${v.p}">${v.t}</button>`).join('')}
@@ -69,6 +69,42 @@ await test('product form: API error is shown and add re-enabled', async () => {
   await tick(); await tick();
   assert.equal(doc.querySelector('[data-hint]').textContent, 'All 5 are in your cart');
   assert.equal(doc.querySelector('[data-submit]').disabled, false);
+});
+
+const submitProduct = async (doc) => {
+  doc.querySelector('[data-option]').click();
+  doc.querySelector('form').dispatchEvent(new doc.defaultView.Event('submit', { cancelable: true, bubbles: true }));
+  await tick(); await tick(); await tick();
+};
+const okFetch = (url) => (url === '/cart.js' ? json({ item_count: 1 }) : json({ items: [] }));
+const stubRedirect = (win) => {
+  const seen = [];
+  win.customElements.get('product-form').prototype.goToCart = (url) => seen.push(url);
+  return seen;
+};
+
+await test('product form: after add with afterAdd=cart redirects to the cart page', async () => {
+  const { win, doc } = boot(productHtml([{ id: 11, t: '50g', ok: 'true', p: 'x' }], 'data-after-add="cart" data-cart-url="/cart"'), okFetch);
+  const seen = stubRedirect(win);
+  await submitProduct(doc);
+  assert.deepEqual(seen, ['/cart']);
+  assert.equal(doc.querySelector('[data-cart-count]').textContent, '1');
+});
+
+await test('product form: afterAdd=stay does not redirect and resets the selection', async () => {
+  const { win, doc } = boot(productHtml([{ id: 11, t: '50g', ok: 'true', p: 'x' }], 'data-after-add="stay" data-cart-url="/cart"'), okFetch);
+  const seen = stubRedirect(win);
+  await submitProduct(doc);
+  assert.deepEqual(seen, []);
+  assert.equal(doc.querySelector('[data-variant-id]').value, '');
+});
+
+await test('product form: failed add never redirects', async () => {
+  const { win, doc } = boot(productHtml([{ id: 11, t: '50g', ok: 'true', p: 'x' }], 'data-after-add="cart" data-cart-url="/cart"'), () => json({ description: 'Sold out' }, false));
+  const seen = stubRedirect(win);
+  await submitProduct(doc);
+  assert.deepEqual(seen, []);
+  assert.equal(doc.querySelector('[data-hint]').textContent, 'Sold out');
 });
 
 const cartHtml = (qty) => `<span data-cart-count>${qty}</span>

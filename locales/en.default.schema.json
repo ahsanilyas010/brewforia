@@ -78,6 +78,14 @@
         "trust_items": {
           "label": "Trust list",
           "info": "One line per item."
+        },
+        "after_add": {
+          "label": "After add to cart",
+          "info": "Cart opens the cart page, which has Checkout and Continue shopping buttons. Stay keeps the shopper on the product page.",
+          "options": {
+            "cart": "Go to the cart page",
+            "stay": "Stay on the product page"
+          }
         }
       }
     },
@@ -95,6 +103,10 @@
         },
         "total_second": {
           "label": "Total box title, second word"
+        },
+        "continue_url": {
+          "label": "Continue shopping link",
+          "info": "Leave empty to link to all products."
         }
       }
     },

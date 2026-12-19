@@ -108,6 +108,10 @@ class ProductForm extends HTMLElement {
     if (this.price) this.price.textContent = this.price.dataset.from;
   }
 
+  goToCart(url) {
+    window.location.assign(url);
+  }
+
   async add(event) {
     event.preventDefault();
     if (!this.idInput.value) return;
@@ -120,6 +124,10 @@ class ProductForm extends HTMLElement {
       const cart = await fetchJson('/cart.js');
       formatCount(cart);
       if (this.live) this.live.textContent = this.live.dataset.added;
+      if (this.dataset.afterAdd === 'cart' && this.dataset.cartUrl) {
+        this.goToCart(this.dataset.cartUrl);
+        return;
+      }
       this.reset();
     } catch (error) {
       this.hint.textContent = error.message;
