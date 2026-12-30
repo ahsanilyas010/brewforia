@@ -26,7 +26,9 @@
               <div>
                 <a class="cart__name" href="{{ item.url }}">{{ item.product.title }}</a>
                 <div class="cart__chips">
-                  <span class="cart__chip cart__chip--price">{{ item.final_price | money_without_trailing_zeros }}</span>
+                  <span class="cart__chip cart__chip--price">
+                    {%- if item.original_price > item.final_price -%}<s class="cart__chip-was">{{ item.original_price | money_without_trailing_zeros }}</s> {% endif -%}
+                    {{ item.final_price | money_without_trailing_zeros }}</span>
                   {%- unless item.product.has_only_default_variant -%}
                     <span class="cart__chip cart__chip--size">{{ item.variant.title }}</span>
                   {%- endunless -%}
@@ -62,8 +64,15 @@
             <div class="cart__total-rows">
               <div class="cart__total-row">
                 <p>{{ 'cart.subtotal' | t }}:</p>
-                <p>{{ cart.items_subtotal_price | money }}</p>
+                <p>{{ cart.original_total_price | money }}</p>
               </div>
+              {%- if cart.total_discount > 0 -%}
+                <hr class="cart__total-rule">
+                <div class="cart__total-row cart__total-row--saving">
+                  <p>{{ 'cart.saving' | t }}:</p>
+                  <p>-{{ cart.total_discount | money }}</p>
+                </div>
+              {%- endif -%}
               <hr class="cart__total-rule">
               <div class="cart__total-row">
                 <p>{{ 'cart.shipping' | t }}:</p>
@@ -125,6 +134,8 @@
   .cart__total-rows { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.75rem; font-size: 0.875rem; line-height: 1.25rem; color: var(--color-text); }
   .cart__total-row { display: flex; justify-content: space-between; gap: 1rem; }
   .cart__total-row--final { color: var(--color-primary); }
+  .cart__total-row--saving { font-weight: 600; color: var(--color-accent); }
+  .cart__chip-was { font-weight: 400; opacity: 0.7; }
   .cart__total-rule { border-color: #ead5c7; }
   .cart__checkout { width: 100%; text-align: end; }
   .cart__checkout-button {

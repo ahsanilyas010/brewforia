@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "skip_to_content": "Skip to content",
@@ -44,7 +53,16 @@
     "checkout": "Checkout",
     "shipping": "Shipping Fee",
     "shipping_at_checkout": "Calculated at checkout",
-    "total": "Total"
+    "total": "Total",
+    "saving": "You save"
+  },
+  "bar_pack": {
+    "progress": "{{ count }} of {{ size }} bars picked",
+    "full": "{{ size }} bars picked",
+    "add": "Add {{ size }} bars to cart",
+    "add_one": "Add one {{ name }}",
+    "remove_one": "Remove one {{ name }}",
+    "error": "The bars could not be added. Please try again."
   },
   "search": {
     "title": "Search",

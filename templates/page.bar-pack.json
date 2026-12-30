@@ -1,0 +1,32 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "bar-pack",
+      "blocks": {
+        "coffee": { "type": "bar", "settings": { "product": "krakakoa-creamy-coffee-milk-chocolate", "name": "Creamy Coffee" } },
+        "cinnamon": { "type": "bar", "settings": { "product": "krakakoa-cinnamon-dark-milk-chocolate", "name": "Cinnamon Dark Milk" } },
+        "sea_salt": { "type": "bar", "settings": { "product": "krakakoa-daily-delights-sea-salt-caramel-milk-chocolate", "name": "Sea Salt Caramel" } },
+        "macadamia": { "type": "bar", "settings": { "product": "krakakoa-daily-delights-macadamia-milk-chocolate", "name": "Macadamia" } },
+        "matcha": { "type": "bar", "settings": { "product": "krakakoa-daily-delights-matcha-white-chocolate", "name": "Matcha White" } }
+      },
+      "block_order": ["coffee", "cinnamon", "sea_salt", "macadamia", "matcha"],
+      "settings": {
+        "title": "Any 3 Krakakoa bars, Rs 3,690",
+        "lead": "Bought one by one, three bars cost up to Rs 4,350. Mix flavours or take three of the same.",
+        "size": 3,
+        "saving": 660,
+        "notes": "<p>Your Rs 660 saving comes off in the cart. Packs with Sea Salt Caramel cost a little less, because that bar is Rs 1,350.</p><p>Cash on delivery across Pakistan. Delivery is Rs 350 per order.</p>"
+      }
+    }
+  },
+  "order": ["main"]
+}

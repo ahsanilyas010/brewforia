@@ -1,0 +1,151 @@
+{%- assign size = section.settings.size -%}
+{%- assign saving_cents = section.settings.saving | times: 100 -%}
+<section class="bar-pack">
+  <div class="bar-pack__intro">
+    <h1 class="bar-pack__title">{{ section.settings.title | escape }}</h1>
+    <p class="bar-pack__lead">{{ section.settings.lead | escape }}</p>
+  </div>
+
+  <bar-pack
+    class="bar-pack__picker"
+    data-size="{{ size }}"
+    data-saving="{{ saving_cents }}"
+    data-money="{{ shop.money_format | strip_html | escape }}"
+    data-add-url="{{ routes.cart_add_url }}.js"
+    data-cart-url="{{ routes.cart_url }}"
+    data-text-progress="{{ 'bar_pack.progress' | t: count: '__count__', size: size | escape }}"
+    data-text-full="{{ 'bar_pack.full' | t: size: size | escape }}"
+    data-text-error="{{ 'bar_pack.error' | t | escape }}"
+  >
+    <p class="visually-hidden" aria-live="polite" data-live></p>
+    <ul class="bar-pack__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign product = block.settings.product -%}
+        {%- if product == blank -%}{%- continue -%}{%- endif -%}
+        {%- assign variant = product.selected_or_first_available_variant -%}
+        {%- assign name = block.settings.name | default: product.title -%}
+        {%- assign max = size -%}
+        {%- if variant.available == false -%}
+          {%- assign max = 0 -%}
+        {%- elsif variant.inventory_management != blank and variant.inventory_policy == 'deny' -%}
+          {%- assign max = variant.inventory_quantity | at_most: size | at_least: 0 -%}
+        {%- endif -%}
+        <li
+          class="bar-pack__bar{% if max == 0 %} bar-pack__bar--out{% endif %}"
+          data-bar
+          data-variant-id="{{ variant.id }}"
+          data-price="{{ variant.price }}"
+          data-max="{{ max }}"
+          {{ block.shopify_attributes }}
+        >
+          <div class="bar-pack__image">
+            {%- if product.featured_image -%}
+              {{ product.featured_image | image_url: width: 600 | image_tag: widths: '120, 240, 400, 600', sizes: '(min-width: 1024px) 18vw, 72px', alt: name, loading: 'eager' }}
+            {%- endif -%}
+          </div>
+          <div class="bar-pack__info">
+            <h2 class="bar-pack__name">{{ name | escape }}</h2>
+            <p class="bar-pack__price">
+              {%- if max == 0 -%}{{ 'products.sold_out' | t }}{%- else -%}{{ variant.price | money_without_trailing_zeros }}{%- endif -%}
+            </p>
+          </div>
+          <div class="bar-pack__stepper">
+            <button type="button" class="bar-pack__step" data-minus disabled aria-label="{{ 'bar_pack.remove_one' | t: name: name | escape }}">&minus;</button>
+            <span class="bar-pack__count" data-count>0</span>
+            <button type="button" class="bar-pack__step" data-plus {% if max == 0 %}disabled{% endif %} aria-label="{{ 'bar_pack.add_one' | t: name: name | escape }}">+</button>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    <div class="bar-pack__summary">
+      <div class="bar-pack__totals">
+        <p class="bar-pack__progress" data-progress>{{ 'bar_pack.progress' | t: count: 0, size: size }}</p>
+        <p class="bar-pack__money"><s data-was hidden></s> <strong data-now></strong></p>
+      </div>
+      <button class="button button--primary bar-pack__submit" type="button" data-submit disabled>{{ 'bar_pack.add' | t: size: size }}</button>
+      <p class="bar-pack__error" role="alert" data-error></p>
+    </div>
+  </bar-pack>
+
+  <div class="bar-pack__notes">{{ section.settings.notes }}</div>
+</section>
+
+<script src="{{ 'bar-pack.js' | asset_url }}" defer="defer"></script>
+
+{% style %}
+  .bar-pack { padding-top: 2rem; border-top: 1px solid #e0c7b6; margin-bottom: 4rem; }
+  .bar-pack__title { font-size: 1.75rem; line-height: 2.125rem; font-weight: 600; color: var(--color-heading); text-wrap: balance; }
+  .bar-pack__lead { max-width: 40rem; margin-top: 0.75rem; line-height: 1.625rem; color: var(--color-text); }
+  .bar-pack__picker { display: block; margin-top: 1.5rem; }
+  .bar-pack__picker[aria-busy='true'] { opacity: 0.6; pointer-events: none; }
+  .bar-pack__list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .bar-pack__bar {
+    display: grid; grid-template-columns: 4.5rem 1fr auto; align-items: center; gap: 0.875rem; padding: 0.625rem;
+    border: 1px solid var(--color-border); border-radius: var(--radius-card); background: rgb(255 255 255 / 0.6);
+  }
+  .bar-pack__bar.is-picked { border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); background: #fff; }
+  .bar-pack__bar--out .bar-pack__image { opacity: 0.5; }
+  .bar-pack__image img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-xl); background: var(--color-surface); }
+  .bar-pack__name { font-size: 1rem; line-height: 1.375rem; font-weight: 600; color: var(--color-heading); }
+  .bar-pack__price { margin-top: 0.125rem; font-size: 0.875rem; line-height: 1.25rem; color: var(--color-text); }
+  .bar-pack__stepper { display: flex; align-items: center; gap: 0.125rem; }
+  .bar-pack__step {
+    width: 2.75rem; height: 2.75rem; display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: #fff; color: var(--color-primary); font-size: 1.25rem; line-height: 1;
+  }
+  .bar-pack__step:disabled { opacity: 0.35; cursor: not-allowed; }
+  .bar-pack__step:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  .bar-pack__count { min-width: 1.75rem; text-align: center; font-weight: 600; color: var(--color-heading); font-variant-numeric: tabular-nums; }
+  .bar-pack__summary {
+    position: sticky; bottom: 0.75rem; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    margin-top: 1.25rem; padding: 1rem 1.25rem; border: 1px solid #e2c8b7; border-radius: var(--radius-panel); background: #fffaf6; box-shadow: var(--shadow-total);
+  }
+  .bar-pack__totals { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; }
+  .bar-pack__progress { font-size: 0.875rem; line-height: 1.25rem; color: var(--color-text); }
+  .bar-pack__money { min-height: 1.75rem; font-size: 1.25rem; line-height: 1.75rem; color: var(--color-primary); }
+  .bar-pack__money s { font-size: 1rem; color: var(--color-text); }
+  .bar-pack__money strong { font-weight: 700; }
+  .bar-pack__submit { padding: 0.875rem 1.75rem; }
+  .bar-pack__submit:disabled { opacity: 0.45; cursor: not-allowed; }
+  .bar-pack__error { flex-basis: 100%; font-size: 0.875rem; color: #a3261b; }
+  .bar-pack__error:empty { display: none; }
+  .bar-pack__notes { max-width: 40rem; margin-top: 1.5rem; font-size: 0.875rem; line-height: 1.5rem; color: var(--color-text); }
+  .bar-pack__notes p + p { margin-top: 0.5rem; }
+  @media (max-width: 479px) {
+    .bar-pack__totals { flex-basis: 100%; justify-content: space-between; }
+    .bar-pack__submit { width: 100%; }
+  }
+  @media (min-width: 1024px) {
+    .bar-pack__title { font-size: 2.25rem; line-height: 2.75rem; }
+    .bar-pack__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+    .bar-pack__bar { grid-template-columns: 1fr; align-content: start; justify-items: center; text-align: center; padding: 0.75rem 0.75rem 1rem; }
+    .bar-pack__image { width: 100%; }
+    .bar-pack__summary { position: static; }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Bar pack picker",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Any 3 bars" },
+    { "type": "text", "id": "lead", "label": "Lead line" },
+    { "type": "range", "id": "size", "label": "Bars in a pack", "min": 2, "max": 6, "step": 1, "default": 3 },
+    { "type": "number", "id": "saving", "label": "Saving per pack (Rs)", "default": 660, "info": "Must match the automatic discount under Discounts." },
+    { "type": "richtext", "id": "notes", "label": "Notes under the picker" }
+  ],
+  "blocks": [
+    {
+      "type": "bar",
+      "name": "Bar",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "name", "label": "Short name" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [{ "name": "Bar pack picker" }]
+}
+{% endschema %}
