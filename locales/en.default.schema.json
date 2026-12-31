@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "header": {
@@ -331,6 +340,23 @@
           }
         }
       }
+    },
+    "pack_banner": {
+      "name": "Bar pack banner",
+      "settings": {
+        "info": {
+          "content": "Shows only while the bar pack offer is on in the theme settings and three bars are in stock."
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button label"
+        }
+      }
     }
   },
   "settings_schema": {
@@ -400,6 +426,35 @@
       "brand_name": {
         "label": "Brand name",
         "info": "Shown in the footer, mobile menu, alt text and page titles. The source storefront uses Brewphoria."
+      }
+    },
+    "pack_offer": {
+      "name": "Bar pack offer",
+      "enabled": {
+        "label": "Show the offer across the store",
+        "info": "Untick to hide the home banner and every note. The discount and the menu link are switched off separately in Shopify."
+      },
+      "page": {
+        "label": "Offer page"
+      },
+      "products": {
+        "label": "Bars in the pack"
+      },
+      "sold_out_products": {
+        "label": "Products that point to the pack when sold out",
+        "info": "The note hides again once the product is back in stock."
+      },
+      "collection": {
+        "label": "Collection that shows the note"
+      },
+      "title": {
+        "label": "Note title"
+      },
+      "text": {
+        "label": "Note text"
+      },
+      "link_label": {
+        "label": "Note link"
       }
     }
   }

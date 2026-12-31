@@ -1,0 +1,25 @@
+{% doc %}
+  Prints "on" when the bar pack offer can be sold: it is switched on in the theme
+  settings, its page exists, and the bars in stock are enough for one pack.
+
+  @example
+  {% capture pack_state %}{% render 'pack-offer-state' %}{% endcapture %}
+{% enddoc %}
+
+{%- liquid
+  assign pack_size = 3
+  assign bars_in_stock = 0
+  for bar in settings.pack_offer_products
+    assign bar_variant = bar.selected_or_first_available_variant
+    if bar.available
+      if bar_variant.inventory_management == blank or bar_variant.inventory_policy == 'continue'
+        assign bars_in_stock = bars_in_stock | plus: pack_size
+      else
+        assign bars_in_stock = bars_in_stock | plus: bar_variant.inventory_quantity
+      endif
+    endif
+  endfor
+  if settings.pack_offer_enabled and settings.pack_offer_page.url != blank and bars_in_stock >= pack_size
+    echo 'on'
+  endif
+-%}

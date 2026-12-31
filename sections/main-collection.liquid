@@ -51,6 +51,10 @@
         </select>
       </div>
 
+      {%- if collection.handle == settings.pack_offer_collection.handle -%}
+        {% render 'pack-note' %}
+      {%- endif -%}
+
       {%- paginate collection.products by 48 -%}
         <ul class="collection__grid" data-grid>
           {%- for product in collection.products -%}

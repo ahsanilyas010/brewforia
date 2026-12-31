@@ -1,0 +1,30 @@
+{%- capture pack_state -%}{% render 'pack-offer-state' %}{%- endcapture -%}
+{%- if pack_state contains 'on' -%}
+  <section class="pack-banner">
+    <div class="pack-banner__copy">
+      <h2 class="pack-banner__title">{{ section.settings.heading | escape }}</h2>
+      <p class="pack-banner__text">{{ section.settings.text | escape }}</p>
+      <a class="pack-banner__button" href="{{ settings.pack_offer_page.url }}">{{ section.settings.button_label | escape }}</a>
+    </div>
+    <ul class="pack-banner__bars" role="list">
+      {%- for bar in settings.pack_offer_products limit: 5 -%}
+        {%- if bar.available and bar.featured_image -%}
+          <li>{{ bar.featured_image | image_url: width: 480 | image_tag: widths: '160, 240, 360, 480', sizes: '(min-width: 1024px) 11vw, 18vw', loading: 'lazy', alt: bar.title }}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.pack_banner.name",
+  "settings": [
+    { "type": "paragraph", "content": "t:sections.pack_banner.settings.info.content" },
+    { "type": "text", "id": "heading", "label": "t:sections.pack_banner.settings.heading.label", "default": "Any 3 Krakakoa bars for Rs 3,690" },
+    { "type": "textarea", "id": "text", "label": "t:sections.pack_banner.settings.text.label", "default": "Pick from five flavours, mix them how you like, and save Rs 660." },
+    { "type": "text", "id": "button_label", "label": "t:sections.pack_banner.settings.button_label.label", "default": "Pick your 3 bars" }
+  ],
+  "presets": [{ "name": "t:sections.pack_banner.name" }]
+}
+{% endschema %}

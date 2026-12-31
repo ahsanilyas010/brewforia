@@ -88,10 +88,19 @@
     "1795729934e0fe0036": {
       "type": "_blocks",
       "settings": {}
+    },
+    "pack_banner": {
+      "type": "pack-banner",
+      "settings": {
+        "heading": "Any 3 Krakakoa bars for Rs 3,690",
+        "text": "Pick from five flavours, mix them how you like, and save Rs 660.",
+        "button_label": "Pick your 3 bars"
+      }
     }
   },
   "order": [
     "hero_banner_BP3ehD",
+    "pack_banner",
     "latest",
     "best_sellers",
     "product_grid_trK6RH",

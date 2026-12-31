@@ -25,7 +25,23 @@
     "color_header_border": "#b08a6a",
     "logo_width": 160,
     "social_instagram": "",
-    "content_for_index": []
+    "content_for_index": [],
+    "pack_offer_enabled": true,
+    "pack_offer_page": "krakakoa-3-bars",
+    "pack_offer_products": [
+      "krakakoa-creamy-coffee-milk-chocolate",
+      "krakakoa-cinnamon-dark-milk-chocolate",
+      "krakakoa-daily-delights-sea-salt-caramel-milk-chocolate",
+      "krakakoa-daily-delights-macadamia-milk-chocolate",
+      "krakakoa-daily-delights-matcha-white-chocolate"
+    ],
+    "pack_offer_sold_out_products": [
+      "krakakoa-dark-chocolate-clusters-with-seeds-berries"
+    ],
+    "pack_offer_collection": "chocolate",
+    "pack_offer_title": "Any 3 Krakakoa bars for Rs 3,690",
+    "pack_offer_text": "Mix flavours and save Rs 660.",
+    "pack_offer_link_label": "Pick your 3 bars"
   },
   "platform_customizations": {
     "custom_css": [

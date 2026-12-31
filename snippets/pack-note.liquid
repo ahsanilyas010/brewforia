@@ -1,0 +1,55 @@
+{% doc %}
+  Links to the bar pack offer. With a product, it shows only on the bars in the pack
+  and on the sold-out products chosen in the theme settings. Without one, it always shows.
+  Nothing is printed when the offer is off or out of stock.
+
+  @param {object} [product] - The product page the note sits on
+
+  @example
+  {% render 'pack-note', product: product %}
+{% enddoc %}
+
+{%- capture pack_state -%}{% render 'pack-offer-state' %}{%- endcapture -%}
+{%- liquid
+  assign show_note = false
+  assign sold_out = false
+  assign costs_less = false
+  if pack_state contains 'on'
+    if product
+      assign top_price = 0
+      for bar in settings.pack_offer_products
+        if bar.price > top_price
+          assign top_price = bar.price
+        endif
+        if bar.id == product.id
+          assign show_note = true
+        endif
+      endfor
+      if show_note and product.available and product.price < top_price
+        assign costs_less = true
+      endif
+      if product.available == false
+        for item in settings.pack_offer_sold_out_products
+          if item.id == product.id
+            assign show_note = true
+          endif
+        endfor
+        assign sold_out = true
+      endif
+    else
+      assign show_note = true
+    endif
+  endif
+-%}
+{%- if show_note -%}
+  <a class="pack-note" href="{{ settings.pack_offer_page.url }}">
+    <span class="pack-note__body">
+      {%- if sold_out -%}
+        <span class="pack-note__status">{{ 'bar_pack.note_sold_out' | t }}</span>
+      {%- endif -%}
+      <strong class="pack-note__title">{{ settings.pack_offer_title | escape }}</strong>
+      <span class="pack-note__text">{{ settings.pack_offer_text | escape }}{% if costs_less %} {{ 'bar_pack.note_costs_less' | t }}{% endif %}</span>
+    </span>
+    <span class="pack-note__cta">{{ settings.pack_offer_link_label | escape }}</span>
+  </a>
+{%- endif -%}

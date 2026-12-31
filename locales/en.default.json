@@ -62,7 +62,9 @@
     "add": "Add {{ size }} bars to cart",
     "add_one": "Add one {{ name }}",
     "remove_one": "Remove one {{ name }}",
-    "error": "The bars could not be added. Please try again."
+    "error": "The bars could not be added. Please try again.",
+    "note_sold_out": "Sold out right now",
+    "note_costs_less": "Packs with this bar cost a little less."
   },
   "search": {
     "title": "Search",
